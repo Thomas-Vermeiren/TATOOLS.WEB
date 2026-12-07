@@ -1,0 +1,107 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+@{
+    var userName = User.Identity?.Name ?? "Gebruiker";
+}
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - TATOOLS</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="tatools-header">
+
+        <div class="tatools-logo">
+            TATOOLS
+        </div>
+
+        <div class="tatools-workspace">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                @await Component.InvokeAsync("WorkspaceSelector")
+            }
+        </div>
+
+        <div class="tatools-user">
+            <span>@userName</span>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      method="post">
+                    <button type="submit"
+                            class="btn btn-sm btn-outline-light">
+                        Uitloggen
+                    </button>
+                </form>
+            }
+        </div>
+
+    </header>
+
+    <!-- SIDEBAR -->
+    <aside class="tatools-sidebar">
+
+        <nav>
+
+            <a asp-controller="Home"
+               asp-action="Index">
+                Dashboard
+            </a>
+
+            <a asp-controller="Projects"
+               asp-action="Index">
+                Projects
+            </a>
+
+            <a href="#">
+                Workorders
+            </a>
+
+            <a href="#">
+                Planning
+            </a>
+
+            <a asp-controller="Materials"
+               asp-action="Index">
+                Materials
+            </a>
+
+            <a href="#">
+                Reports
+            </a>
+
+            <a href="#">
+                Administration
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="tatools-content">
+
+        @RenderBody()
+
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

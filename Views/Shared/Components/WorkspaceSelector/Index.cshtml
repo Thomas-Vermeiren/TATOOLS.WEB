@@ -1,0 +1,32 @@
+﻿@model IEnumerable<TATOOLS.Web.Models.Workspace>
+
+<form asp-controller="Workspace"
+      asp-action="Select"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <select name="workspaceId"
+            class="form-select"
+            onchange="this.form.submit()">
+
+        <option value="">Selecteer workspace</option>
+
+        @foreach (var workspace in Model)
+        {
+            if (workspace.Id == (int?)ViewBag.SelectedWorkspaceId)
+            {
+                <option value="@workspace.Id" selected>
+                    @workspace.Name
+                </option>
+            }
+            else
+            {
+                <option value="@workspace.Id">
+                    @workspace.Name
+                </option>
+            }
+        }
+
+    </select>
+</form>

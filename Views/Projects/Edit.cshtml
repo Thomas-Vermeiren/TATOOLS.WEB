@@ -1,0 +1,236 @@
+﻿@model TATOOLS.Web.Models.Project
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Project wijzigen</h2>
+
+    <a asp-action="Index"
+       class="btn btn-outline-secondary">
+        ← Terug naar tijdlijn
+    </a>
+</div>
+
+<div class="dashboard-card">
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3">
+        </div>
+
+        <div class="row">
+
+            <!-- PROJECT NAME -->
+            <div class="col-md-12 mb-3">
+                <label asp-for="Name" class="form-label">
+                    Project Name
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="col-md-12 mb-3">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="3"></textarea>
+            </div>
+
+            <!-- START DATE -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="StartDate" class="form-label">
+                    Start Date
+                </label>
+
+                <input asp-for="StartDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="StartDate"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- FINISH DATE -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="FinishDate" class="form-label">
+                    Finish Date
+                </label>
+
+                <input asp-for="FinishDate"
+                       type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="FinishDate"
+                      class="text-danger"></span>
+            </div>
+
+            <!-- ACTIVE -->
+            <div class="col-md-12 mb-3">
+                <div class="form-check">
+
+                    <input asp-for="IsActive"
+                           class="form-check-input" />
+
+                    <label asp-for="IsActive"
+                           class="form-check-label">
+                        Active Project
+                    </label>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary ms-2">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- PROJECT MILESTONES -->
+
+    <div class="dashboard-card mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h5 class="mb-0">Project Milestones</h5>
+
+            <a asp-controller="Milestones"
+               asp-action="Create"
+               asp-route-projectId="@Model.Id"
+               class="btn btn-primary btn-sm">
+
+                + Add Milestone
+
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Milestone</th>
+                        <th>Baseline</th>
+                        <th>Planned</th>
+                        <th>Actual</th>
+                        <th>Category</th>
+                        <th>Color</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var milestone in Model.Milestones.OrderBy(m => m.PlannedDate))
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>@milestone.Name</strong>
+                            </td>
+
+                            <td>
+                                @milestone.BaselineDate?.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @milestone.PlannedDate.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @milestone.ActualDate?.ToString("dd/MM/yyyy")
+                            </td>
+
+                            <td>
+                                @milestone.Category
+                            </td>
+
+                            <td>
+                                <span style="
+                                    display:inline-block;
+                                    width:24px;
+                                    height:24px;
+                                    border-radius:4px;
+                                    background-color:@milestone.Color;
+                                    border:1px solid #ccc;">
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <a asp-controller="Milestones"
+                                   asp-action="Edit"
+                                   asp-route-id="@milestone.Id"
+                                   class="btn btn-outline-primary btn-sm">
+
+                                    Edit
+
+                                </a>
+
+                                <form asp-controller="Milestones"
+                                      asp-action="Delete"
+                                      asp-route-id="@milestone.Id"
+                                      method="post"
+                                      style="display:inline;">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm"
+                                            onclick="return confirm('Milestone verwijderen?');">
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,103 @@
+﻿@model TATOOLS.Web.Models.ProjectMilestone
+
+@{
+    ViewData["Title"] = "Edit Milestone";
+}
+
+<h2 class="mb-4">Edit Milestone</h2>
+
+<div class="dashboard-card">
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="row">
+
+            <div class="col-md-12 mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="2"></textarea>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label asp-for="BaselineDate" class="form-label"></label>
+                <input asp-for="BaselineDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label asp-for="PlannedDate" class="form-label"></label>
+                <input asp-for="PlannedDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label asp-for="ActualDate" class="form-label"></label>
+                <input asp-for="ActualDate"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="Category" class="form-label"></label>
+                <input asp-for="Category"
+                       class="form-control" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="Color" class="form-label"></label>
+                <input asp-for="Color"
+                       type="color"
+                       class="form-control form-control-color" />
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <div class="form-check">
+                    <input asp-for="IsCompleted"
+                           class="form-check-input" />
+
+                    <label asp-for="IsCompleted"
+                           class="form-check-label">
+                        Milestone Completed
+                    </label>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Milestone
+        </button>
+
+        <a asp-controller="Projects"
+           asp-action="Edit"
+           asp-route-id="@Model.ProjectId"
+           class="btn btn-secondary ms-2">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

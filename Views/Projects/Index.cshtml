@@ -1,0 +1,224 @@
+﻿@model TATOOLS.Web.Models.ProjectTimelineViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Projects";
+
+    var totalDays = Math.Max(1, Model.TotalDays);
+
+    var plannedProjects = Model.Projects
+        .Where(p => p.StartDate.HasValue &&
+                    p.FinishDate.HasValue &&
+                    p.FinishDate >= p.StartDate)
+        .ToList();
+
+    var unplannedProjects = Model.Projects
+        .Except(plannedProjects)
+        .ToList();
+
+    var successMessage = TempData["SuccessMessage"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="dashboard-title mb-1">Project Timeline</h1>
+        <p class="text-muted mb-0">
+            Overzicht van alle projecten en hun geplande looptijd.
+        </p>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(successMessage))
+{
+    <div class="alert alert-success py-2 mb-3" role="alert">
+        @successMessage
+    </div>
+}
+
+<div class="timeline-container">
+
+    <div class="timeline-scroll">
+
+        <!-- HEADER -->
+        <div class="timeline-header">
+
+            <div class="timeline-project-column">
+                Project
+            </div>
+
+            <div class="timeline-chart">
+                @foreach (var month in Model.Months)
+                {
+                    <div class="timeline-month"
+                         style="left:@(month.Left.ToString(CultureInfo.InvariantCulture))%;
+                        width:@(month.Width.ToString(CultureInfo.InvariantCulture))%">
+                        @month.Label
+                    </div>
+                }
+            </div>
+
+        </div>
+
+        <!-- PROJECTEN -->
+        @foreach (var project in plannedProjects)
+        {
+            var start = project.StartDate!.Value;
+            var finish = project.FinishDate!.Value;
+
+            double left =
+                (start.DayNumber - Model.TimelineStart.DayNumber)
+                * 100.0 / totalDays;
+
+            double width =
+                (finish.DayNumber - start.DayNumber + 1)
+                * 100.0 / totalDays;
+
+            var editUrl = Url.Action(
+                "Edit",
+                "Projects",
+                new { id = project.Id });
+
+            <div class="timeline-row"
+                 data-edit-url="@editUrl"
+                 ondblclick="window.location.href=this.dataset.editUrl"
+                 title="Dubbelklik om project te wijzigen">
+
+                <!-- PROJECTGEGEVENS -->
+                <div class="timeline-project-column">
+
+                    <strong>@project.Name</strong>
+
+                    <div class="text-muted small">
+                        @start.ToString("dd/MM/yyyy")
+                        -
+                        @finish.ToString("dd/MM/yyyy")
+                    </div>
+
+                </div>
+
+                <!-- GANTT -->
+                <div class="timeline-chart">
+
+                    <!-- MAANDLIJNEN -->
+                    @foreach (var month in Model.Months)
+                    {
+                        <div class="timeline-gridline"
+                             style="left:@(month.Left.ToString(CultureInfo.InvariantCulture))%">
+                        </div>
+                    }
+
+                    <!-- PROJECTBALK -->
+                    @{
+                        var milestones = project.Milestones
+                            .Where(m => m.PlannedDate >= start &&
+                                        m.PlannedDate <= finish)
+                            .OrderBy(m => m.PlannedDate)
+                            .ThenBy(m => m.Id)
+                            .ToList();
+
+                        var segments = new List<(
+                            DateOnly Start,
+                            DateOnly End,
+                            string Color,
+                            string MilestoneName)>();
+
+                        var segmentStart = start;
+                        var segmentColor = "#2563eb";
+                        var segmentMilestone = "Project Start";
+
+                        foreach (var milestone in milestones)
+                        {
+                            if (milestone.PlannedDate > segmentStart)
+                            {
+                                segments.Add((
+                                    segmentStart,
+                                    milestone.PlannedDate,
+                                    segmentColor,
+                                    segmentMilestone));
+                            }
+
+                            segmentStart = milestone.PlannedDate;
+                            segmentColor = milestone.Color;
+                            segmentMilestone = milestone.Name;
+                        }
+
+                        if (segmentStart <= finish)
+                        {
+                            segments.Add((
+                                segmentStart,
+                                finish.AddDays(1),
+                                segmentColor,
+                                segmentMilestone));
+                        }
+                    }
+
+                    @foreach (var segment in segments)
+                    {
+                        double segmentLeft =
+                            (segment.Start.DayNumber - Model.TimelineStart.DayNumber)
+                            * 100.0 / totalDays;
+
+                        double segmentWidth =
+                            (segment.End.DayNumber - segment.Start.DayNumber)
+                            * 100.0 / totalDays;
+
+                        var tooltip =
+                            $"Milestone: {segment.MilestoneName}\n" +
+                            $"Start: {segment.Start:dd/MM/yyyy}\n" +
+                            $"Einde: {segment.End.AddDays(-1):dd/MM/yyyy}";
+
+                        <div class="timeline-segment"
+                             style="left:@(segmentLeft.ToString(CultureInfo.InvariantCulture))%;
+                            width:@(segmentWidth.ToString(CultureInfo.InvariantCulture))%;
+                            background-color:@segment.Color"
+                             title="@tooltip">
+                        </div>
+                    }
+
+
+                    <!-- MILESTONES -->
+                    @foreach (var milestone in project.Milestones)
+                    {
+                        double milestoneLeft =
+                            (milestone.PlannedDate.DayNumber -
+                             Model.TimelineStart.DayNumber)
+                            * 100.0 / totalDays;
+
+                        if (milestoneLeft >= 0 && milestoneLeft <= 100)
+                        {
+                            <div class="timeline-milestone"
+                                 style="left:@(milestoneLeft.ToString(CultureInfo.InvariantCulture))%"
+                                 title="@milestone.Name - @milestone.PlannedDate.ToString("dd/MM/yyyy")">
+                            </div>
+                        }
+                    }
+
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+@if (unplannedProjects.Any())
+{
+    <div class="dashboard-card mt-4">
+
+        <h5>Projecten zonder geldige planning</h5>
+
+        <ul class="mb-0">
+            @foreach (var project in unplannedProjects)
+            {
+                <li>@project.Name</li>
+            }
+        </ul>
+
+    </div>
+}
+
+@if (!Model.Projects.Any())
+{
+    <div class="alert alert-info mt-3">
+        Er zijn nog geen projecten beschikbaar.
+    </div>
+}

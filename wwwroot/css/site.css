@@ -1,0 +1,265 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ==========================================
+   TATOOLS - LAYOUT
+========================================== */
+
+body {
+    margin: 0;
+    background: #f4f6f9;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* HEADER */
+
+.tatools-header {
+    height: 64px;
+    background: #172b4d;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.tatools-logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.tatools-workspace {
+    min-width: 250px;
+}
+
+.tatools-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* SIDEBAR */
+
+.tatools-sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    width: 230px;
+    background: #253858;
+    padding-top: 25px;
+}
+
+    .tatools-sidebar nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tatools-sidebar a {
+        color: #dce4ef;
+        padding: 13px 25px;
+        text-decoration: none;
+        font-size: 14px;
+        border-left: 4px solid transparent;
+    }
+
+        .tatools-sidebar a:hover {
+            background: #344563;
+            color: white;
+            border-left: 4px solid #4c9aff;
+        }
+
+/* MAIN CONTENT */
+
+.tatools-content {
+    margin-left: 230px;
+    margin-top: 64px;
+    padding: 30px;
+    min-height: calc(100vh - 64px);
+}
+
+/* DASHBOARD */
+
+.dashboard-title {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: 0.2s;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-3px);
+    }
+
+.dashboard-card-title {
+    font-size: 14px;
+    color: #667085;
+}
+
+.dashboard-card-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* =====================================
+   TATOOLS PROJECT TIMELINE
+===================================== */
+
+.timeline-container {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+
+.timeline-scroll {
+    overflow-x: auto;
+}
+
+.timeline-header,
+.timeline-row {
+    display: flex;
+    min-width: 1120px;
+}
+
+.timeline-header {
+    height: 55px;
+    background: #f1f4f8;
+    border-bottom: 2px solid #d8dee8;
+}
+
+.timeline-row {
+    height: 65px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+    .timeline-row:hover {
+        background: #f8fafc;
+    }
+
+.timeline-project-column {
+    width: 260px;
+    min-width: 260px;
+    padding: 12px 15px;
+    border-right: 1px solid #e5e7eb;
+    background: white;
+}
+
+.timeline-header .timeline-project-column {
+    background: #f1f4f8;
+    font-weight: 600;
+}
+
+.timeline-chart {
+    position: relative;
+    flex: 1;
+    min-width: 860px;
+}
+
+.timeline-month {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #d8dee8;
+    font-size: 12px;
+    font-weight: 600;
+    color: #344563;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.timeline-gridline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #e5e7eb;
+}
+
+.timeline-bar {
+    position: absolute;
+    top: 21px;
+    height: 24px;
+    background: #2563eb;
+    border-radius: 5px;
+    min-width: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+    .timeline-bar:hover {
+        background: #1d4ed8;
+    }
+
+/* Projectrij dubbelklikbaar */
+
+.timeline-row {
+    cursor: pointer;
+}
+
+    .timeline-row:hover {
+        background-color: #eaf2ff;
+    }
+
+        .timeline-row:hover .timeline-project-column {
+            background-color: #eaf2ff;
+        }
+
+.timeline-segment {
+    position: absolute;
+    top: 13px;
+    height: 18px;
+    min-width: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+
+    .timeline-segment:hover {
+        filter: brightness(0.9);
+    }
