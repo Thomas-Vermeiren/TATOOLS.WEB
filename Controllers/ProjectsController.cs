@@ -6,7 +6,8 @@ using TATOOLS.Web.Models;
 
 namespace TATOOLS.Web.Controllers;
 
-[Authorize]
+//[Authorize]
+[AllowAnonymous]
 public class ProjectsController : Controller
 {
     private readonly AppDbContext _db;
